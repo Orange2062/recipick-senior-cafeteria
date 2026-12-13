@@ -61,6 +61,12 @@
 #moodChoices .choice,#appetiteChoices .choice{flex:1 1 150px;min-height:68px;font-size:1.08em}
 .zone{width:56px;height:56px;font-size:1.05em;font-weight:900;touch-action:manipulation}
 .btn,.tab,.device-button,.genre-button{touch-action:manipulation}
+/* お手本の大きなタイル型メニューに寄せ、タブも押しやすく */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:4px 0 14px}
+.tab{min-width:0;min-height:78px;padding:16px 12px;border-radius:18px;font-size:1.06em;line-height:1.3;white-space:normal}
+.btn.small{min-height:54px;padding:12px 16px;font-size:1em}
+.genre-button{min-height:104px;font-size:1.18em}
+@media(max-width:520px){.tabs{gap:9px}.tab{min-height:72px;padding:12px 8px;font-size:.98em}.genre-button{min-height:88px;font-size:1em}#moodChoices .choice,#appetiteChoices .choice{flex-basis:100%;min-height:64px}}
 @media(max-width:800px){.genre-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shopping-layout{grid-template-columns:1fr}}
 @media(max-width:520px){.device-switch{display:grid;grid-template-columns:1fr 1fr}.device-switch>strong{grid-column:1/-1}.device-button{padding:9px 6px;font-size:.86em}.device-date{padding:12px}.device-date .date-time{font-size:1.14em}.genre-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.genre-button{min-height:76px;padding:8px 5px;font-size:.93em}.menu-grid{grid-template-columns:1fr}.flip-card{height:320px}.decision-bar .btn{width:100%;min-width:0}.flow-step{font-size:.8em;padding:8px 3px}}
 
