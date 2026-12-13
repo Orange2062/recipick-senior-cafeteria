@@ -55,6 +55,12 @@
 .cooking-steps li{margin:10px 0}
 .person-count{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .person-count select{width:auto}
+/* シニア向け：選択肢は広く、高さを確保して押しやすくする */
+.choices{gap:12px}
+.choice{min-height:58px;min-width:116px;padding:14px 18px;font-size:1.04em;touch-action:manipulation}
+#moodChoices .choice,#appetiteChoices .choice{flex:1 1 150px;min-height:68px;font-size:1.08em}
+.zone{width:56px;height:56px;font-size:1.05em;font-weight:900;touch-action:manipulation}
+.btn,.tab,.device-button,.genre-button{touch-action:manipulation}
 @media(max-width:800px){.genre-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shopping-layout{grid-template-columns:1fr}}
 @media(max-width:520px){.device-switch{display:grid;grid-template-columns:1fr 1fr}.device-switch>strong{grid-column:1/-1}.device-button{padding:9px 6px;font-size:.86em}.device-date{padding:12px}.device-date .date-time{font-size:1.14em}.genre-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.genre-button{min-height:76px;padding:8px 5px;font-size:.93em}.menu-grid{grid-template-columns:1fr}.flip-card{height:320px}.decision-bar .btn{width:100%;min-width:0}.flow-step{font-size:.8em;padding:8px 3px}}
 
@@ -174,9 +180,7 @@ function renderSaved(){$('#savedCount').textContent=state.saved.length+'件';$('
 renderSaved();renderGenres();renderCafeSummary();
 $$('[data-micro]').forEach(b=>b.onclick=()=>micro(b.dataset.micro));
 function micro(code){if(code==='A'){state.med=true;renderMed();setMood('元気');state.syncSent=true;learn();toast('元気・服薬済みで記録しました')}else if(code==='B'){setMood('少し疲れ気味');$$('#appetiteChoices .choice').forEach(x=>x.classList.toggle('selected',x.dataset.appetite==='少なめ'));state.appetite='少なめ';state.syncSent=true;learn();toast('体調と食欲を記録し、食堂側の提案に反映しました')}else{state.attendance=true;renderAttendance();state.syncSent=true;learn();toast('今日の参加予定を記録しました')}}
-$('#connect').onclick=async()=>{if(!('serial'in navigator)){toast('Web Serialに対応したChrome/Edgeでお試しください。仮想リモコンは利用できます。');return}try{const port=await navigator.serial.requestPort();await port.open({baudRate:115200});toast('接続しました。micro:bitから A / B / AB を送信してください');const decoder=new TextDecoderStream();port.readable.pipeTo(decoder.writable);const reader=decoder.readable.getReader();let pending='';while(true){let {value,done}=await reader.read();if(done)break;pending+=value;for(const line of pending.split(/[
-]+/).slice(0,-1)){const cmd=line.trim().toUpperCase();if(['A','B','AB'].includes(cmd))micro(cmd)}pending=pending.split(/[
-]+/).pop()}}catch(e){toast('接続を開始できませんでした。仮想リモコンで実演できます。')}};
+$('#connect').onclick=async()=>{if(!('serial'in navigator)){toast('Web Serialに対応したChrome/Edgeでお試しください。仮想リモコンは利用できます。');return}try{const port=await navigator.serial.requestPort();await port.open({baudRate:115200});toast('接続しました。micro:bitから A / B / AB を送信してください');const decoder=new TextDecoderStream();port.readable.pipeTo(decoder.writable);const reader=decoder.readable.getReader();let pending='';while(true){let {value,done}=await reader.read();if(done)break;pending+=value;for(const line of pending.split(/[\r\n]+/).slice(0,-1)){const cmd=line.trim().toUpperCase();if(['A','B','AB'].includes(cmd))micro(cmd)}pending=pending.split(/[\r\n]+/).pop()}}catch(e){toast('接続を開始できませんでした。仮想リモコンで実演できます。')}};
 function finishInit(){renderMed();if(state.profile.home)$('#hometown').value=state.profile.home;if(state.profile.name)$('#nickname').value=state.profile.name;if(state.profile.hobbies)$$('#hobbies .choice').forEach(b=>b.classList.toggle('selected',state.profile.hobbies.includes(b.dataset.hobby)));$('#dataCount').textContent=state.data;$('#accuracy').textContent=state.accuracy}
 finishInit();
 })();
